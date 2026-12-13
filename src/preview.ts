@@ -110,8 +110,14 @@ async function findLinkTarget(href: string, sourcePath: string): Promise<LinkTar
         return null;
     }
     let targetPath = vscode.Uri.file(resolved.path).fsPath;
+    let fragment = '';
     let state = await statLinkPath(targetPath);
-    if (!state.exists) {
+    if (!state.exists && resolved.atHash) {
+        // No file named with the `#`: [Notes](a.md#h) opens a.md at the heading h.
+        targetPath = vscode.Uri.file(resolved.atHash.path).fsPath;
+        fragment = resolved.atHash.fragment;
+        state = await statLinkPath(targetPath);
+    } else if (!state.exists) {
         // The built-in preview also tries the name with .md: [Setup](setup) opens setup.md.
         const fallback = markdownFallbackPath(targetPath, LINK_PATH_ENV);
         const fallbackState = fallback ? await statLinkPath(fallback) : null;
@@ -121,7 +127,7 @@ async function findLinkTarget(href: string, sourcePath: string): Promise<LinkTar
         }
     }
     const languageId = findLiveSourceDocument(targetPath)?.languageId;
-    return { path: targetPath, fragment: resolved.fragment, kind: classifyLinkTarget(targetPath, { ...state, languageId }, LINK_PATH_ENV) };
+    return { path: targetPath, fragment, kind: classifyLinkTarget(targetPath, { ...state, languageId }, LINK_PATH_ENV) };
 }
 
 /**

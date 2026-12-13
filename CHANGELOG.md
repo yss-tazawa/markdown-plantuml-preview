@@ -6,6 +6,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- In the Markdown preview, Reading View and the preview of a Git revision, a link to a file whose name contains `#` or `?` (such as `a#1.md` or `a?1.md`) now opens that file instead of dropping the text after `#` or `?`; a `#` after a file name with an extension (such as `a.md#heading` or `notes.txt#L10`) still opens the file at the heading or lines, and a `#` after a name without an extension (such as `README#usage`) is now part of the file name
+
 ## 0.9.14 - 2026-12-09
 
 ### Added
